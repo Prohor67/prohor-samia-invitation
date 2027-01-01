@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.vercel/
+.pgdata/
+# Full-size original; the site uses the cropped private/couple.webp
+Image.jpg

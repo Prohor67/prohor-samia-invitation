@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}An invitation from Prohor & Samia{% endblock %}
+{% block head %}
+  <meta property="og:title" content="An invitation from Prohor & Samia">
+  <script src="/static/welcome.js" defer></script>
+{% endblock %}
+{% block body_class %}welcome{% endblock %}
+{% block body %}
+<main class="gate">
+  <div class="panel">
+    <svg class="buti" aria-hidden="true"><use href="#buti"/></svg>
+    <h1>Welcome Dear Friend,</h1>
+    <p class="lead" id="ask">Kindly, Tell us your name that we know you by....</p>
+    <form id="lookup" novalidate>
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" maxlength="60" required autocomplete="off"
+             autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go"
+             aria-describedby="ask reply">
+      <p id="reply" class="reply" role="alert"></p>
+      <button class="button" type="submit">Open my invitation</button>
+    </form>
+    <noscript><p>Please turn on JavaScript to open your invitation.</p></noscript>
+  </div>
+</main>
+{% endblock %}

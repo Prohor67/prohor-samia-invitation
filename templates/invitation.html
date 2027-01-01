@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Your invitation — Prohor & Samia{% endblock %}
+{% block head %}<script src="/static/invitation.js" defer></script>{% endblock %}
+{% block body_class %}invitation sealed{% endblock %}
+{% block body %}
+<div id="cover" class="cover">
+  <div class="door door-left" aria-hidden="true"></div>
+  <div class="door door-right" aria-hidden="true"></div>
+  <div class="panel plaque">
+    <svg class="buti" aria-hidden="true"><use href="#buti"/></svg>
+    <h1>You have an invitation</h1>
+    <p class="for">For <span data-name dir="auto"></span></p>
+    <button id="open" class="button" type="button" disabled>Open</button>
+    <p id="trouble" class="reply" role="alert"></p>
+  </div>
+</div>
+
+<main id="story" inert>
+  <section class="couple" aria-labelledby="couple-title">
+    <svg class="arches" viewBox="0 0 400 900" aria-hidden="true">
+      <g class="ring ring-1"><use href="#arch" width="400" height="900"/></g>
+      <g class="ring ring-2"><use href="#arch" width="400" height="900"/></g>
+      <g class="ring ring-3"><use href="#arch" width="400" height="900"/></g>
+      <g class="ring ring-4"><use href="#arch" width="400" height="900"/></g>
+    </svg>
+    <div class="couple-text">
+      <p class="lead reveal">Together with our families</p>
+      <h2 id="couple-title" class="names reveal" tabindex="-1">
+        <span>Prohor</span> <span class="amp">&amp;</span> <span>Samia</span>
+      </h2>
+      <p class="lead reveal">Request the honor of your presence</p>
+      <svg class="buti reveal" aria-hidden="true"><use href="#buti"/></svg>
+      <p class="date reveal">22nd January, 2027</p>
+    </div>
+  </section>
+
+  <a id="hint" class="hint" href="#note">Scroll for more</a>
+
+  <section id="note" class="note" aria-labelledby="note-title">
+    <div class="letter">
+      <h2 id="note-title" class="reveal">A note for you</h2>
+      <p class="dear reveal">Dear <span data-name dir="auto"></span>,</p>
+      <p id="message" class="message reveal" dir="auto"></p>
+      <p class="signed reveal">With love,<br>Prohor &amp; Samia</p>
+    </div>
+  </section>
+
+  <section class="nikah" aria-labelledby="nikah-title">
+    <div class="nikah-grid">
+      <div class="nikah-head">
+        <h2 id="nikah-title" class="reveal">Nikah</h2>
+        <div id="countdown" class="countdown reveal" role="group" aria-label="Countdown">
+          <p class="count" id="count"></p>
+          <p class="count-label" id="count-label"></p>
+        </div>
+      </div>
+      <div class="nikah-body">
+        <dl class="details">
+          <div class="reveal"><dt>Date</dt><dd>22 January 2027</dd></div>
+          <div class="reveal"><dt>Time</dt><dd>After Jummah</dd></div>
+          <div class="reveal">
+            <dt>Venue</dt>
+            <dd>
+              <button id="venue-open" class="shutter" type="button" aria-expanded="false" aria-controls="venue">
+                <span>Tap to reveal</span>
+              </button>
+              <div id="venue" class="venue" hidden>
+                <p id="venue-name" tabindex="-1"></p>
+                <a id="venue-link" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+              </div>
+              <p id="venue-trouble" class="reply" role="alert"></p>
+            </dd>
+          </div>
+        </dl>
+        <div class="calendar reveal">
+          <a id="google" class="button" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+          <a class="text-link" href="/api/guest/nikah.ics">Download calendar invite</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" aria-label="Closing">
+    <div class="portrait reveal">
+      <img id="photo" width="390" height="528"
+           alt="Prohor and Samia smiling with their arms around each other, dressed in a deep red panjabi and a cream and red saree.">
+    </div>
+    <p class="finis reveal">Prohor &amp; Samia <span aria-hidden="true">•</span> 2027</p>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Guest list{% endblock %}
+{% block head %}<script src="/static/admin.js" defer></script>{% endblock %}
+{% block body_class %}admin{% endblock %}
+{% block body %}
+<main class="desk">
+  <header>
+    <h1>Guest list</h1>
+    <p>Each guest opens their invitation by typing the one-word name you save here. Capitals, digits and punctuation don’t matter.</p>
+  </header>
+  <form id="add" class="sheet" novalidate>
+    <h2>Add a guest</h2>
+    <label for="add-name">Guest name or nickname (one word)</label>
+    <input id="add-name" name="display_name" maxlength="60" autocomplete="off" spellcheck="false">
+    <label for="add-message">Personalized message</label>
+    <textarea id="add-message" name="personal_message" rows="7" maxlength="5000"></textarea>
+    <p class="reply" role="alert"></p>
+    <button class="button" type="submit">Add guest</button>
+  </form>
+  <section aria-labelledby="list-title">
+    <h2 id="list-title">Guests <span id="total"></span></h2>
+    <p id="status" class="status" role="status"></p>
+    <p id="empty" hidden>No guests yet. Add the first one with the form, and their invitation is ready straight away.</p>
+    <ul id="guests" class="guests"></ul>
+  </section>
+</main>
+
+<template id="row">
+  <li class="sheet">
+    <div class="view">
+      <h3 dir="auto"></h3>
+      <p class="message" dir="auto"></p>
+      <div class="actions">
+        <button class="text-link" type="button" data-do="edit">Edit</button>
+        <button class="text-link" type="button" data-do="delete">Delete</button>
+      </div>
+    </div>
+    <form class="edit" novalidate hidden>
+      <label>Guest name or nickname (one word)
+        <input name="display_name" maxlength="60" autocomplete="off" spellcheck="false"></label>
+      <label>Personalized message
+        <textarea name="personal_message" rows="7" maxlength="5000"></textarea></label>
+      <p class="reply" role="alert"></p>
+      <div class="actions">
+        <button class="button" type="submit">Save changes</button>
+        <button class="text-link" type="button" data-do="cancel">Cancel</button>
+      </div>
+    </form>
+  </li>
+</template>
+
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <form method="dialog">
+    <h2 id="confirm-title"></h2>
+    <p>Their message will be erased and their invitation will stop opening. This can’t be undone.</p>
+    <div class="actions">
+      <button class="button" value="delete">Delete guest</button>
+      <button class="text-link" value="keep" autofocus>Keep guest</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
